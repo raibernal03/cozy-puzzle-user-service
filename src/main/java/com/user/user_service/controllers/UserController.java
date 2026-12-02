@@ -1,0 +1,62 @@
+package com.user.user_service.controllers;
+
+import com.user.user_service.models.User;
+import com.user.user_service.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+import java.util.Optional;
+
+@RestController
+@RequestMapping("api/user")
+public class UserController {
+    @Autowired
+    private UserRepository userRepository;
+
+    //getting user by exact name or getting all users
+    @GetMapping
+    public List<User> getAllUsers(@RequestParam Optional<String> username){
+        if(username.isPresent()){
+            return this.userRepository.findByUsernameContaining(username.get());
+        }
+        else{
+            return this.userRepository.findAll();
+        }
+    }
+
+    //getting user by ID
+    @GetMapping("{id}")
+    public User getUserById(@PathVariable int id){
+        Optional<User> user = this.userRepository.findById(id);
+
+        if (user.isPresent()){
+            return user.get();
+        } else{
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Could not find user with that ID");
+        }
+    }
+
+    // Adding new user
+    @PostMapping
+    @ResponseStatus(value = HttpStatus.CREATED)
+    public User createProduct(@RequestBody User user){
+        return this.userRepository.save(user);
+    }
+
+
+    // Updating user's level
+    @PutMapping("{id}")
+    public User updateUser(@RequestBody User user, @PathVariable int id){
+        Optional<User> userToUpdate = this.userRepository.findById(id);
+
+        if (userToUpdate.isEmpty()){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found");
+        }
+
+        userToUpdate.get().setLevel(user.getLevel());
+        return this.userRepository.save(userToUpdate.get());
+    }
+}
