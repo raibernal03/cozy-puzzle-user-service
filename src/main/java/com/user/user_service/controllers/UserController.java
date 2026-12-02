@@ -29,7 +29,7 @@ public class UserController {
 
     //getting user by ID
     @GetMapping("{id}")
-    public User getUserById(@PathVariable int id){
+    public User getUserById(@PathVariable Long id){
         Optional<User> user = this.userRepository.findById(id);
 
         if (user.isPresent()){
@@ -42,14 +42,14 @@ public class UserController {
     // Adding new user
     @PostMapping
     @ResponseStatus(value = HttpStatus.CREATED)
-    public User createProduct(@RequestBody User user){
+    public User createUser(@RequestBody User user){
         return this.userRepository.save(user);
     }
 
 
     // Updating user's level
     @PutMapping("{id}")
-    public User updateUser(@RequestBody User user, @PathVariable int id){
+    public User updateUser(@RequestBody User user, @PathVariable Long id){
         Optional<User> userToUpdate = this.userRepository.findById(id);
 
         if (userToUpdate.isEmpty()){
@@ -59,4 +59,6 @@ public class UserController {
         userToUpdate.get().setLevel(user.getLevel());
         return this.userRepository.save(userToUpdate.get());
     }
+
+    // TODO: Implement DELETE user
 }
