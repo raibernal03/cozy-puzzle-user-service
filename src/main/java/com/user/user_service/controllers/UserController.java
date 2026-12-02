@@ -60,5 +60,10 @@ public class UserController {
         return this.userRepository.save(userToUpdate.get());
     }
 
-    // TODO: Implement DELETE user
+    // DELETE user
+    @DeleteMapping("{id}")
+    @ResponseStatus(value = HttpStatus.NO_CONTENT)
+    public void deleteUser(@PathVariable Long id){
+        this.userRepository.deleteById(id);
+    }
 }
