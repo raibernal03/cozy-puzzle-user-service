@@ -17,5 +17,6 @@ public class User {
     private Long id;
     private String username;
     private int level;
+    private int points;
 
 }

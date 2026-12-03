@@ -1,6 +1,7 @@
 
 package com.user.user_service.services;
 
+import com.user.user_service.dto.UserRequestDTO;
 import com.user.user_service.dto.UserResponseDTO;
 import com.user.user_service.models.User;
 import com.user.user_service.repository.UserRepository;
@@ -25,7 +26,8 @@ public class UserService {
         return new UserResponseDTO(
                 user.getId(),
                 user.getUsername(),
-                user.getLevel()
+                user.getLevel(),
+                user.getPoints()
         );
     }
 
@@ -57,6 +59,22 @@ public class UserService {
 
         return convertToDTO(user);
     }
+
+
+    // We only need the username the user wants in order to create a user, ID is auto generated and the user automatically starts at level 1.
+    public UserResponseDTO createUser(UserRequestDTO request) {
+
+        User user = new User();
+
+        user.setUsername(request.getUsername());
+        user.setLevel(1);
+        user.setPoints(0);
+
+        User savedUser = userRepository.save(user);
+
+        return convertToDTO(savedUser);
+    }
+
 
 
 

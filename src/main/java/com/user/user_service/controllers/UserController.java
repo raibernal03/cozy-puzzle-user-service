@@ -1,5 +1,6 @@
 package com.user.user_service.controllers;
 
+import com.user.user_service.dto.UserRequestDTO;
 import com.user.user_service.dto.UserResponseDTO;
 import com.user.user_service.models.User;
 import com.user.user_service.repository.UserRepository;
@@ -63,12 +64,22 @@ public class UserController {
         return userService.getUserById(id);
     }
 
+    /*
     // Adding new user
     @PostMapping
     @ResponseStatus(value = HttpStatus.CREATED)
     public User createUser(@RequestBody User user){
         return this.userRepository.save(user);
+    }*/
+
+    @PostMapping
+    @ResponseStatus(value = HttpStatus.CREATED)
+    public UserResponseDTO createUser(
+            @RequestBody UserRequestDTO request) {
+
+        return userService.createUser(request);
     }
+
 
 
     // Updating user's level

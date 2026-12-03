@@ -9,11 +9,13 @@ public class UserResponseDTO {
     private Long id;
     private String username;
     private int level;
+    private int points;
 
-    public UserResponseDTO(Long id, String username, int level) {
+    public UserResponseDTO(Long id, String username, int level, int points) {
         this.id = id;
         this.username = username;
         this.level = level;
+        this.points = points;
     }
 
 }
