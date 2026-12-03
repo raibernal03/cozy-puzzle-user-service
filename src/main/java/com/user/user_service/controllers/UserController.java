@@ -1,5 +1,6 @@
 package com.user.user_service.controllers;
 
+import com.user.user_service.dto.PointsAwardRequestDTO;
 import com.user.user_service.dto.UserRequestDTO;
 import com.user.user_service.dto.UserResponseDTO;
 import com.user.user_service.models.User;
@@ -82,7 +83,7 @@ public class UserController {
 
 
 
-    // Updating user's level
+    /*// Updating user's level
     @PutMapping("{id}")
     public User updateUser(@RequestBody User user, @PathVariable Long id){
         Optional<User> userToUpdate = this.userRepository.findById(id);
@@ -93,7 +94,18 @@ public class UserController {
 
         userToUpdate.get().setLevel(user.getLevel());
         return this.userRepository.save(userToUpdate.get());
+    }*/
+
+
+    // Award points to a player
+    @PostMapping("{id}/points")
+    public UserResponseDTO awardPoints(
+            @PathVariable Long id,
+            @RequestBody PointsAwardRequestDTO request) {
+
+        return userService.awardPoints(id, request);
     }
+
 
     // DELETE user
     @DeleteMapping("{id}")
